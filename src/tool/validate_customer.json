@@ -1,0 +1,11 @@
+{
+  "title": "validate_customer",
+  "description": "Valida informações de um cliente.",
+  "properties": {
+    "document": {
+      "type": "string",
+      "description": "CPF ou CNPJ, sem formatação."
+    }
+  },
+  "required": ["document"]
+}

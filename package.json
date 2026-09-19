@@ -1,0 +1,20 @@
+{
+  "name": "teste-prompt-engineer",
+  "version": "1.0.0",
+  "description": "Teste prático de Engenharia de Prompt - Mia",
+  "main": "src/prompt.js",
+  "scripts": {
+    "start": "node src/prompt.js"
+  },
+  "keywords": [
+    "prompt-engineering",
+    "handlebars",
+    "llm",
+    "fintech"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "handlebars": "^4.7.9"
+  }
+}
