@@ -1,0 +1,25 @@
+
+{
+  "title": "calculator",
+  "description": "Simula uma proposta de pagamento para uma dívida e retorna os valores oficiais.",
+  "type": "object",
+  "properties": {
+    "debtId": {
+      "type": "integer",
+      "description": "Identificador interno pkDebt da dívida."
+    },
+    "installments": {
+      "type": "integer",
+      "description": "Quantidade de parcelas. Utilize 1 para pagamento à vista."
+    },
+    "discount": {
+      "type": "string",
+      "description": "Valor do desconto em reais, quando aplicável."
+    }
+  },
+  "required": [
+    "debtId",
+    "installments"
+  ],
+  "additionalProperties": false
+}

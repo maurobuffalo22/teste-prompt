@@ -1,11 +1,16 @@
+
 {
   "title": "validate_customer",
-  "description": "Valida informações de um cliente.",
+  "description": "Valida o documento informado pelo cliente e confirma se ele corresponde ao titular cadastrado.",
+  "type": "object",
   "properties": {
     "document": {
       "type": "string",
-      "description": "CPF ou CNPJ, sem formatação."
+      "description": "CPF ou CNPJ do cliente, sem pontuação, espaços ou formatação."
     }
   },
-  "required": ["document"]
+  "required": [
+    "document"
+  ],
+  "additionalProperties": false
 }

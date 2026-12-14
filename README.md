@@ -1,81 +1,84 @@
-# Teste - Engenheiro de Prompt
 
-## O Contexto
+# Desafio Técnico — Prompt Engineer | Monest
 
-Você está desenvolvendo um fluxo de conversa para a **Mia**, uma IA de vendas do Banco Nova Era que interage com clientes via WhatsApp.
+## Projeto
 
-Antes de oferecer qualquer produto, a Mia precisa validar se está falando com o cliente correto.
+Solução para o desafio de Prompt Engineer da Monest, com desenvolvimento dos templates de identificação e negociação da Mia, assistente virtual do Banco Nova Era.
 
-**Dados disponíveis no template:**
-```json
-{
-  "companyName": "Banco Nova Era",
-  "clientName": "Pedro Silva",
-  "firstName": "Pedro",
-  "isCPF": true
-}
+## Objetivo
+
+Criar templates reutilizáveis com Handlebars para:
+
+- Confirmar a identidade do titular antes de apresentar informações financeiras.
+- Adaptar a identificação para CPF ou CNPJ.
+- Apresentar as dívidas e as primeiras propostas de negociação.
+- Respeitar as regras comerciais de cada produto.
+- Tratar diferentes respostas dos clientes com uma comunicação natural e segura.
+
+## Tecnologias
+
+- JavaScript
+- Node.js
+- Handlebars
+- JSON
+
+## Estrutura do projeto
+
+```text
+teste-prompt/
+├── contextos/
+│   ├── devedor_1.json
+│   └── devedor_2.json
+├── src/
+│   ├── prompt.js
+│   └── prompt_pronto.txt
+├── README.md
+├── REFERENCIA.md
+└── SOLUTION.md
 ```
 
-**Tool disponível:**
-```json
-{
-  "title": "validate_customer",
-  "description": "Valida informações de um cliente.",
-  "properties": {
-    "document": {
-      "type": "string",
-      "description": "CPF ou CNPJ, sem formatação."
-    }
-  },
-  "required": ["document"]
-}
+## Como executar
+
+Instale o Handlebars, caso ainda não esteja disponível no projeto:
+
+```bash
+npm install handlebars
 ```
 
----
+Execute o arquivo principal:
 
-## O que você precisa entregar
+```bash
+node src/prompt.js
+```
 
-### 1. Fluxo de conversa
-Planeje o fluxo completo: introdução, validação de identidade, tratamento de erros, encerramento.
+O script lê os contextos oficiais de Pedro e Mariana, renderiza os templates e gera o arquivo `src/prompt_pronto.txt`.
 
-Pode ser fluxograma, texto estruturado, ou outro formato visual.
+## Organização da solução
 
-### 2. Prompt em Handlebars
-Mostre o prompt com variáveis (antes de renderizar) e o prompt final (após renderizar com os dados acima).
+### Identificação
 
-Use lógica condicional para alternar entre CPF e CNPJ baseado em `isCPF`.
+O template utiliza `isCPF` para solicitar CPF ou CNPJ e orienta o uso da ferramenta `validate_customer`.
 
-### 3. Cenários de teste
-Simule pelo menos 3 cenários:
-- Cliente fornece documento válido
-- Cliente fornece documento inválido
-- Cliente não responde ou desvia
+A identidade só é considerada confirmada após o retorno positivo da ferramenta.
 
-### 4. Gestão de riscos
-Liste problemas que podem acontecer e como a Mia deve lidar com eles.
+### Negociação
 
-### 5. Refinamento pós-lançamento
-Como você ajustaria o fluxo se, após lançar, descobrisse que 30% dos clientes abandonam na etapa de validação?
+O template percorre as dívidas com o helper `each` e utiliza `ifCond` para aplicar regras específicas a cada produto.
 
----
+A ferramenta `calculator` deve ser utilizada para simular as propostas e retornar os valores oficiais.
 
-## Formato de entrega
+### Segurança
 
-Fork este repositório, implemente. Retorne ao e-mail em que você recebeu o teste e encaminhe seu resultado por lá com o assunto **Teste Prompt Engineer - Monest**.
+A solução propõe separar o acesso aos dados financeiros da etapa de identificação e validar os limites comerciais no backend antes da execução das ferramentas.
 
----
+## Documentação
 
-## O que avaliamos
+- `REFERENCIA.md`: material oficial fornecido pela Monest.
+- `SOLUTION.md`: templates, conversas simuladas, decisões de engenharia e respostas às questões de segurança.
+- `src/prompt_pronto.txt`: resultado da renderização dos templates.
 
-- **Clareza**: O fluxo é fácil de entender?
-- **Personalização**: Usou bem as variáveis do template?
-- **Tratamento de edge cases**: Pensou nos desvios?
-- **Raciocínio**: Conseguimos entender por que você tomou cada decisão?
+## Escopo
 
----
+O projeto contempla os templates, sua renderização e as simulações solicitadas no desafio.
 
-## Dicas
-
-- A conversa deve ser curta e objetiva. Tom amigável, mas profissional.
-- Nem todo cliente vai seguir o caminho feliz. Planeje pra isso.
-- Fique à vontade pra sugerir melhorias na tool, nos dados, ou no fluxo.
+Não implementa integração real com as ferramentas, fechamento de acordos, geração de boletos ou confirmação de pagamentos.
